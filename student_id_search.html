@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Search System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: white;
+      width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #222;
+    }
+    .comparison {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Student ID Search System</h1>
+  <div class="container">
+    <p>Available Student IDs:</p>
+    <p id="ids"></p>
+
+    <input type="number" id="searchKey" placeholder="Enter Student ID">
+    <br>
+    <button onclick="searchID()">Search</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const studentIDs = [101, 105, 110, 120, 125, 130, 140, 150, 160, 170];
+    document.getElementById("ids").textContent = studentIDs.join(", ");
+
+    function searchID() {
+      const key = parseInt(document.getElementById("searchKey").value);
+      if (isNaN(key)) {
+        document.getElementById("result").innerHTML = "⚠️ Please enter a valid Student ID.";
+        return;
+      }
+
+      let comparisons = 0;
+      let linearIndex = linearSearch(studentIDs, key, comparisons);
+      let binaryIndex = binarySearch(studentIDs, key, comparisons);
+
+      document.getElementById("result").innerHTML =
+        `<b>Linear Search:</b> ${linearIndex.result} (Comparisons: ${linearIndex.comparisons})<br>
+         <b>Binary Search:</b> ${binaryIndex.result} (Comparisons: ${binaryIndex.comparisons})`;
+    }
+
+    function linearSearch(arr, key, comparisons) {
+      comparisons = 0;
+      for (let i = 0; i < arr.length; i++) {
+        comparisons++;
+        if (arr[i] === key) {
+          return { result: `Found at index ${i}`, comparisons };
+        }
+      }
+      return { result: "Not Found", comparisons };
+    }
+
+    function binarySearch(arr, key, comparisons) {
+      let low = 0, high = arr.length - 1;
+      comparisons = 0;
+      while (low <= high) {
+        comparisons++;
+        let mid = Math.floor((low + high) / 2);
+        if (arr[mid] === key) {
+          return { result: `Found at index ${mid}`, comparisons };
+        } else if (arr[mid] < key) {
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      return { result: "Not Found", comparisons };
+    }
+  </script>
+
+</body>
+</html>
